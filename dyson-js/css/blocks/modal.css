@@ -1,0 +1,102 @@
+.modal {
+	--modal-width: 640px;
+	box-sizing: border-box;
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	width: min(var(--modal-width), calc(100% - 32px));
+	max-width: none;
+	max-height: calc(100% - 32px);
+	padding: 0;
+	border: none;
+	border-radius: 6px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	background-color: var(--color-white);
+	color: var(--color-dark);
+	box-shadow: 0 10px 40px rgb(0 0 0 / 15%);
+}
+
+/* Закрытое состояние */
+.modal:not([open]) {
+	display: none;
+}
+
+/* Затемнение страницы */
+.modal::backdrop {
+	background-color: rgb(0 0 0 / 55%);
+}
+
+/* Блокировка прокрутки страницы */
+html:has(dialog.modal:modal) {
+	overflow: hidden;
+}
+
+/* Внутреннее содержимое */
+.modal__content {
+	position: relative;
+	padding: 40px;
+}
+
+/* Заголовок */
+.modal__title {
+	font-family: var(--second-family);
+	font-size: 30px;
+	font-weight: 900;
+	margin-right: 40px;
+	margin-bottom: 30px;
+}
+
+/* Кнопка закрытия */
+.modal__close {
+	position: absolute;
+	top: 15px;
+	right: 15px;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: none;
+	font-size: 32px;
+	line-height: 1;
+	color: inherit;
+	background-color: transparent;
+	cursor: pointer;
+	transition: color var(--transition-time);
+}
+
+@media (any-hover: hover) {
+	.modal__close:hover {
+		color: var(--color-accent);
+	}
+}
+
+.modal__close:focus-visible {
+	outline: 1px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+/* Адаптив */
+@media (width <= 768px) {
+	.modal__title {
+		font-size: 24px;
+		margin-bottom: 20px;
+	}
+}
+
+@media (width <= 576px) {
+	.modal__content {
+		padding: 20px;
+	}
+
+	.modal__title {
+		font-size: 20px;
+		margin-bottom: 20px;
+	}
+
+	.modal__close {
+		top: 10px;
+		right: 10px;
+	}
+}

@@ -1,0 +1,132 @@
+.dropdown {
+	position: relative;
+}
+
+/* ====== Стили кнопки ===== */
+.dropdown__button {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 25px;
+	border: 1px solid var(--color-accent);
+	border-radius: 3px;
+	padding: 7px 25px 8px;
+	width: 280px;
+	height: 40px;
+	cursor: pointer;
+}
+
+.dropdown__value {
+	font-size: 18px;
+	color: var(--color-dark);
+}
+
+/* ====== Custom иконка ===== */
+.dropdown__icon {
+	/* Так-как в спрайте fill="currentColor" */
+	color: var(--color-dark);
+	flex-shrink: 0;
+	transition: transform var(--transition-time);
+}
+
+@media (width <= 768px) {
+	.dropdown__button {
+		width: 200px;
+		height: 30px;
+		padding: 6px 15px 7px;
+	}
+
+	.dropdown__value {
+		font-size: 12px;
+	}
+}
+
+/* Открытое состояние кнопки */
+.dropdown__button[aria-expanded="true"] .dropdown__value {
+	color: var(--color-accent);
+}
+
+.dropdown__button[aria-expanded="true"] .dropdown__icon {
+	transform: rotate(180deg);
+	color: var(--color-accent);
+}
+
+/* Выпадающий список */
+.dropdown__list {
+	position: absolute;
+	top: calc(100% + 10px);
+	left: 0;
+	right: 0;
+	z-index: 1;
+	background-color: #fdfdfd;
+	border-radius: 3px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown__list[hidden] {
+	display: none;
+}
+
+.dropdown__item:not(:last-child) {
+	border-bottom: 1px solid #ccc;
+}
+
+/* Кнопки внутри списка */
+.dropdown__option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 300;
+	font-size: 18px;
+	color: var(--color-dark);
+	gap: 10px;
+	width: 100%;
+	padding: 10px 25px;
+	text-align: left;
+	cursor: pointer;
+	transition: color var(--transition-time);
+}
+
+@media (width <= 768px) {
+	.dropdown__option {
+		font-size: 12px;
+		padding: 8px 15px;
+	}
+}
+
+/* Выбранный пункт */
+.dropdown__option[aria-pressed="true"] {
+	font-weight: 400;
+	color: var(--color-dark);
+}
+
+/* Галочка выбранного пункта */
+.dropdown__option[aria-pressed="true"]::after {
+	content: "";
+	display: block;
+	flex-shrink: 0;
+	width: 14px;
+	height: 9px;
+	border-left: 2px solid var(--color-accent);
+	border-bottom: 2px solid var(--color-accent);
+	transform: rotate(-45deg);
+}
+
+@media (width <= 768px) {
+	.dropdown__option[aria-pressed="true"]::after {
+		width: 11px;
+		height: 6px;
+	}
+}
+
+/* Интерактивные состояния */
+@media (any-hover: hover) {
+	.dropdown__option:hover {
+		color: var(--color-accent);
+	}
+}
+
+.dropdown__option:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: -2px;
+}

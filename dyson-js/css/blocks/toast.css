@@ -1,0 +1,36 @@
+.toast {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 10;
+	width: max-content;
+	max-width: calc(100% - 40px);
+	padding: 20px 25px;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.4;
+	color: var(--color-black);
+	background-color: var(--color-white);
+	border-left: 4px solid var(--color-accent);
+	border-radius: 4px;
+	box-shadow: 0 4px 20px rgb(0 0 0 / 15%);
+	pointer-events: none;
+}
+
+.toast:empty {
+	opacity: 0;
+}
+
+@media (width < 768px) {
+	.toast {
+		padding: 15px 20px;
+		font-size: 14px;
+	}
+}
+
+@media (width < 576px) {
+	.toast {
+		font-size: 12px;
+		padding: 10px 15px;
+	}
+}
